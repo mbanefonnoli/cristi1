@@ -79,7 +79,10 @@ export function Reveal({
       ref={ref}
       style={hidden ? undefined : { transitionDelay: `${delay}ms` }}
       className={`motion-safe:transition-[opacity,transform] motion-safe:duration-700 motion-safe:ease-out ${
-        hidden ? 'opacity-0 motion-safe:translate-y-4' : 'opacity-100 translate-y-0'
+        hidden
+          ? // Printing never scrolls, so the hidden state must not survive into print.
+            'opacity-0 motion-safe:translate-y-4 print:translate-y-0 print:opacity-100'
+          : 'opacity-100 translate-y-0'
       } ${className}`}
     >
       {children}

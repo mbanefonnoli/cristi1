@@ -121,7 +121,7 @@ export default async function OfficesPage({
             <li key={step.title} className="card-interactive p-6">
               <span
                 aria-hidden
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-heading text-base font-semibold text-primary-contrast"
+                className="flex h-11 w-11 items-center justify-center rounded-control bg-primary font-heading text-lg text-primary-contrast"
               >
                 {index + 1}
               </span>
@@ -135,7 +135,7 @@ export default async function OfficesPage({
       </Section>
 
       {/* ------------------------------------------------------------ CTA band */}
-      <section className="bg-primary">
+      <section className="on-enamel bg-primary">
         <div className="container-page py-12 sm:py-16">
           <h2 className="font-heading text-2xl text-primary-contrast sm:text-3xl">
             {t('offices.ctaTitle')}
@@ -146,13 +146,13 @@ export default async function OfficesPage({
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/demo?demo_for=office"
-              className="btn min-h-[44px] bg-surface text-primary hover:bg-sand"
+              className="btn-quiet"
             >
               {t('offices.ctaButton')}
             </Link>
             <a
               href={telHref}
-              className="btn min-h-[44px] border border-primary-contrast/60 text-primary-contrast hover:bg-primary-hover"
+              className="btn-on-enamel"
             >
               {t('common.callCristi')}
             </a>

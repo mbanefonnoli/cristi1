@@ -88,9 +88,9 @@ export async function sendLeadAlertEmail(lead: LeadInput, leadId: string) {
           .join('')}
       </table>
       <p style="margin:20px 0 0">
-        <a href="tel:${escapeHtml(lead.phone)}" style="display:inline-block;background:#2f5d50;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Call ${escapeHtml(lead.fullName)}</a>
+        <a href="tel:${escapeHtml(lead.phone)}" style="display:inline-block;background:#b4291f;color:#fff;padding:10px 16px;border-radius:4px;text-decoration:none">Call ${escapeHtml(lead.fullName)}</a>
         &nbsp;
-        <a href="https://wa.me/${escapeHtml(lead.phone.replace(/[^0-9]/g, ''))}" style="display:inline-block;border:1px solid #2f5d50;color:#2f5d50;padding:10px 16px;border-radius:8px;text-decoration:none">WhatsApp</a>
+        <a href="https://wa.me/${escapeHtml(lead.phone.replace(/[^0-9]/g, ''))}" style="display:inline-block;border:2px solid #14181c;color:#14181c;padding:10px 16px;border-radius:4px;text-decoration:none">WhatsApp</a>
       </p>
     </div>
   `;
@@ -150,9 +150,9 @@ export async function sendCustomerConfirmationEmail(lead: LeadInput) {
       <h1 style="font-size:18px;margin:0 0 16px">${escapeHtml(copy.heading)}</h1>
       ${copy.body.map((line) => `<p style="margin:0 0 12px">${escapeHtml(line)}</p>`).join('')}
       <p style="margin:0 0 12px">
-        <a href="${telHref}" style="color:#2f5d50">${escapeHtml(site.phoneDisplay)}</a>
+        <a href="${telHref}" style="color:#1b3a6b">${escapeHtml(site.phoneDisplay)}</a>
         &nbsp;·&nbsp;
-        <a href="${waHref()}" style="color:#2f5d50">WhatsApp</a>
+        <a href="${waHref()}" style="color:#1b3a6b">WhatsApp</a>
       </p>
       <p style="margin:24px 0 0;color:#45413b">${escapeHtml(copy.signoff)}</p>
       <p style="margin:16px 0 0;font-size:12px;color:#45413b">

@@ -45,7 +45,7 @@ export default async function PostPreviewPage({
 
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-10">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface p-4">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-line bg-surface p-4">
         <p className="text-sm">
           <strong className="font-semibold">Preview</strong>
           <span className="text-muted">
@@ -58,7 +58,7 @@ export default async function PostPreviewPage({
         </Link>
       </div>
 
-      <article className="rounded-card border border-line bg-surface p-6 sm:p-10">
+      <article className="rounded-card border-2 border-line bg-surface p-6 sm:p-10">
         <p className="text-sm text-muted">
           {CATEGORY_LABELS[post.locale]?.[post.category] ?? post.category}
         </p>

@@ -208,7 +208,7 @@ export function DemoForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="card bg-sand p-6 sm:p-10"
+        className="panel bg-sand p-6 sm:p-10"
       >
         <h2 className="font-heading text-2xl">{t('successTitle')}</h2>
         <p className="prose-body mt-3">{t('successBody')}</p>
@@ -230,14 +230,23 @@ export function DemoForm({
       .join(' ') || undefined;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-8">
+    /*
+      The form is a single enamel panel, not a column of loose controls on
+      the page ground. It is the one thing this site asks anyone to do, so
+      it gets the same drawn edge every other object here has.
+    */
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="panel space-y-8 p-6 sm:p-8"
+    >
       {/* Error summary: focused on failure so it is announced immediately. */}
       {orderedErrors.length > 0 && (
         <div
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-card border border-danger bg-danger/5 p-5"
+          className="rounded-card border-2 border-danger bg-danger/5 p-5"
         >
           <h2 className="font-heading text-base font-semibold text-danger">
             {t('errorsHeading')}
@@ -255,7 +264,7 @@ export function DemoForm({
       )}
 
       {status === 'error' && orderedErrors.length === 0 && (
-        <div role="alert" className="rounded-card border border-danger bg-danger/5 p-5">
+        <div role="alert" className="rounded-card border-2 border-danger bg-danger/5 p-5">
           <h2 className="font-heading text-base font-semibold text-danger">
             {t('errorTitle')}
           </h2>
@@ -267,7 +276,7 @@ export function DemoForm({
 
       {/* ------------------------------------------------------------- Name */}
       <div>
-        <label htmlFor="fullName" className="block font-medium text-ink">
+        <label htmlFor="fullName" className="block font-heading text-base text-ink">
           {t('fullName')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
         </label>
@@ -281,7 +290,7 @@ export function DemoForm({
           onChange={(event) => setFullName(event.target.value)}
           aria-invalid={errors.fullName ? 'true' : undefined}
           aria-describedby={describedBy('fullName')}
-          className="mt-2 min-h-[44px] w-full rounded-control border border-line bg-surface px-3 py-2 text-base"
+          className="mt-2 min-h-[44px] w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-base"
         />
         {errors.fullName && (
           <p id="fullName-error" className="mt-2 text-sm text-danger">
@@ -292,7 +301,7 @@ export function DemoForm({
 
       {/* ------------------------------------------------------------ Phone */}
       <div>
-        <label htmlFor="phone" className="block font-medium text-ink">
+        <label htmlFor="phone" className="block font-heading text-base text-ink">
           {t('phone')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
         </label>
@@ -307,7 +316,7 @@ export function DemoForm({
           onChange={(event) => setPhone(event.target.value)}
           aria-invalid={errors.phone ? 'true' : undefined}
           aria-describedby={describedBy('phone', 'phone-hint')}
-          className="mt-2 min-h-[44px] w-full rounded-control border border-line bg-surface px-3 py-2 text-base"
+          className="mt-2 min-h-[44px] w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-base"
         />
         <p id="phone-hint" className="mt-2 text-sm text-muted">
           {t('phoneHint')}
@@ -321,7 +330,7 @@ export function DemoForm({
 
       {/* ------------------------------------------------------------ Email */}
       <div>
-        <label htmlFor="email" className="block font-medium text-ink">
+        <label htmlFor="email" className="block font-heading text-base text-ink">
           {t('email')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
         </label>
@@ -335,7 +344,7 @@ export function DemoForm({
           onChange={(event) => setEmail(event.target.value)}
           aria-invalid={errors.email ? 'true' : undefined}
           aria-describedby={describedBy('email')}
-          className="mt-2 min-h-[44px] w-full rounded-control border border-line bg-surface px-3 py-2 text-base"
+          className="mt-2 min-h-[44px] w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-base"
         />
         {errors.email && (
           <p id="email-error" className="mt-2 text-sm text-danger">
@@ -346,7 +355,7 @@ export function DemoForm({
 
       {/* --------------------------------------------------------- Products */}
       <fieldset>
-        <legend className="block font-medium text-ink">{t('products')}</legend>
+        <legend className="block font-heading text-base text-ink">{t('products')}</legend>
         <p className="mt-1 text-sm text-muted">{t('productsHint')}</p>
         <div className="mt-3 space-y-2">
           {products.map((product) => (
@@ -360,7 +369,7 @@ export function DemoForm({
                 value={product.slug}
                 checked={selectedProducts.includes(product.slug)}
                 onChange={() => toggleProduct(product.slug)}
-                className="h-5 w-5 accent-primary"
+                className="h-5 w-5 accent-signal"
               />
               <span className="text-base text-ink">{product.name}</span>
             </label>
@@ -370,7 +379,7 @@ export function DemoForm({
 
       {/* --------------------------------------------------------- Demo for */}
       <fieldset id="demoFor" aria-describedby={describedBy('demoFor')}>
-        <legend className="block font-medium text-ink">
+        <legend className="block font-heading text-base text-ink">
           {t('demoFor')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
         </legend>
@@ -383,7 +392,7 @@ export function DemoForm({
                 value={value}
                 checked={demoFor === value}
                 onChange={() => setDemoFor(value)}
-                className="h-5 w-5 accent-primary"
+                className="h-5 w-5 accent-signal"
               />
               <span className="text-base text-ink">
                 {value === 'home'
@@ -409,7 +418,7 @@ export function DemoForm({
 
       {/* --------------------------------------------------- Contact method */}
       <fieldset id="contactPref" aria-describedby={describedBy('contactPref')}>
-        <legend className="block font-medium text-ink">
+        <legend className="block font-heading text-base text-ink">
           {t('contactPref')} <span aria-hidden className="text-danger">*</span>
           <span className="sr-only"> ({t('required')})</span>
         </legend>
@@ -422,7 +431,7 @@ export function DemoForm({
                 value={value}
                 checked={contactPref === value}
                 onChange={() => setContactPref(value)}
-                className="h-5 w-5 accent-primary"
+                className="h-5 w-5 accent-signal"
               />
               <span className="text-base text-ink">
                 {value === 'phone'
@@ -445,7 +454,7 @@ export function DemoForm({
 
       {/* -------------------------------------------------- Preferred times */}
       <div>
-        <label htmlFor="preferredTimes" className="block font-medium text-ink">
+        <label htmlFor="preferredTimes" className="block font-heading text-base text-ink">
           {t('preferredTimes')}
         </label>
         <input
@@ -455,13 +464,13 @@ export function DemoForm({
           value={preferredTimes}
           onChange={(event) => setPreferredTimes(event.target.value)}
           placeholder={t('preferredTimesPlaceholder')}
-          className="mt-2 min-h-[44px] w-full rounded-control border border-line bg-surface px-3 py-2 text-base"
+          className="mt-2 min-h-[44px] w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-base"
         />
       </div>
 
       {/* ---------------------------------------------------------- Message */}
       <div>
-        <label htmlFor="message" className="block font-medium text-ink">
+        <label htmlFor="message" className="block font-heading text-base text-ink">
           {t('message')}{' '}
           <span className="font-normal text-muted">({t('messageOptional')})</span>
         </label>
@@ -473,7 +482,7 @@ export function DemoForm({
           onChange={(event) => setMessage(event.target.value)}
           aria-invalid={errors.message ? 'true' : undefined}
           aria-describedby={describedBy('message')}
-          className="mt-2 w-full rounded-control border border-line bg-surface px-3 py-2 text-base"
+          className="mt-2 w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-base"
         />
         {errors.message && (
           <p id="message-error" className="mt-2 text-sm text-danger">
@@ -489,7 +498,7 @@ export function DemoForm({
           name="wantsMonthlyInfo"
           checked={wantsMonthlyInfo}
           onChange={(event) => setWantsMonthlyInfo(event.target.checked)}
-          className="mt-1 h-5 w-5 accent-primary"
+          className="mt-1 h-5 w-5 accent-signal"
         />
         <span className="text-base text-ink">{t('wantsMonthly')}</span>
       </label>
@@ -506,7 +515,7 @@ export function DemoForm({
             onChange={(event) => setConsentGiven(event.target.checked)}
             aria-invalid={errors.consentGiven ? 'true' : undefined}
             aria-describedby={describedBy('consentGiven')}
-            className="mt-1 h-5 w-5 accent-primary"
+            className="mt-1 h-5 w-5 accent-signal"
           />
           <span className="text-base text-ink">
             {t('consent')} <span aria-hidden className="text-danger">*</span>

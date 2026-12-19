@@ -24,7 +24,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
     <div
       role="group"
       aria-label={t('languageSwitch')}
-      className="flex items-center rounded-control border border-line"
+      className="flex items-center rounded-control border-2 border-line"
     >
       {locales.map((candidate) => {
         const isActive = candidate === locale;
@@ -42,7 +42,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
             className={`flex min-h-[44px] min-w-[44px] items-center justify-center px-3 text-sm font-medium ${
               isActive
                 ? 'bg-primary text-primary-contrast'
-                : 'bg-transparent text-muted hover:bg-sand'
+                : 'bg-transparent text-ink hover:bg-sand'
             } first:rounded-l-control last:rounded-r-control`}
           >
             <span aria-hidden>{shortLabels[candidate]}</span>

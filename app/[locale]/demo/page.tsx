@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { isLocale, type Locale } from '@/i18n/routing';
-import { site } from '@/config/site';
+import { site, telHref } from '@/config/site';
 import { productSlugs } from '@/content/products';
 import { DEMO_FOR, type DemoFor } from '@/lib/leadSchema';
 import { canonicalFor, ogImages, ogLocale } from '@/lib/seo';
@@ -86,17 +86,39 @@ export default async function DemoPage({
   // env var name as specified rather than needing a NEXT_PUBLIC_ alias.
   const turnstileSiteKey = process.env.TURNSTILE_SITE_KEY ?? '';
 
-  return (
-    <div className="container-page max-w-3xl py-10 sm:py-14">
-      <h1 className="font-heading text-3xl sm:text-4xl">{t('title')}</h1>
-      <p className="prose-body mt-4 text-lg">{t('intro')}</p>
+  const tc = await getTranslations({ locale, namespace: 'common' });
 
-      <div className="mt-10">
+  return (
+    <>
+      {/*
+        The form is the site, so its page opens on the enamel field rather
+        than on a plain heading. The phone number rides along in the band:
+        a form is one way to reach a person, and this page should never
+        imply it is the only one.
+      */}
+      <section className="on-enamel bg-primary text-primary-contrast">
+        <div className="container-page max-w-3xl py-12 sm:py-16">
+          <h1 className="font-heading text-[clamp(2rem,5vw,3.5rem)] leading-[1.02]">
+            {t('title')}
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-primary-contrast/85">
+            {t('intro')}
+          </p>
+          <a
+            href={telHref}
+            className="mt-7 inline-flex min-h-[44px] items-baseline border-b-[3px] border-primary-contrast pb-1 font-heading text-2xl leading-none text-primary-contrast"
+          >
+            {tc('call')} {site.phoneDisplay}
+          </a>
+        </div>
+      </section>
+
+      <div className="container-page max-w-3xl py-10 sm:py-14">
         <DemoForm
           turnstileSiteKey={turnstileSiteKey}
           preselection={preselection}
         />
       </div>
-    </div>
+    </>
   );
 }

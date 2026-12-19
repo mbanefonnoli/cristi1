@@ -110,24 +110,33 @@ export default async function ProductPage({
             {product.description[locale]}
           </p>
 
-          {/* Price box. `price: null` means the figure must be requested. */}
-          <div className="card mt-8 bg-sand p-5">
-            <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-muted">
-              {t('product.priceTitle')}
-            </h2>
-            {product.price === null ? (
-              <p className="mt-2 font-heading text-xl font-semibold text-ink">
+          {/*
+            Price. `price: null` means the figure must be requested, and that
+            absence is drawn rather than hidden: a blank enamel cell with its
+            rim intact, the same size the figure would have occupied. A
+            missing price that looks like a missing price is honest; one that
+            looks like a layout bug is not.
+          */}
+          {product.price === null ? (
+            <div className="cell-empty mt-8">
+              <h2 className="font-heading text-xs uppercase tracking-[0.14em]">
+                {t('product.priceTitle')}
+              </h2>
+              <p className="mt-2 font-heading text-xl text-ink">
                 {t('common.askForPrice')}
               </p>
-            ) : (
-              <>
-                <p className="mt-2 font-heading text-2xl font-semibold text-ink">
-                  {formatPrice(product.price, product.currency, locale)}
-                </p>
-                <p className="prose-body mt-2 text-sm">{t('product.priceNote')}</p>
-              </>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="panel mt-8 bg-sand p-5">
+              <h2 className="font-heading text-xs uppercase tracking-[0.14em] text-muted">
+                {t('product.priceTitle')}
+              </h2>
+              <p className="mt-2 font-heading text-2xl text-ink">
+                {formatPrice(product.price, product.currency, locale)}
+              </p>
+              <p className="prose-body mt-2 text-sm">{t('product.priceNote')}</p>
+            </div>
+          )}
 
           <p className="prose-body mt-4 text-sm">{t('product.monthlyNote')}</p>
 
@@ -162,7 +171,7 @@ export default async function ProductPage({
               {product.specs
                 .filter((spec) => !isPlaceholder(spec.value[locale]))
                 .map((spec) => (
-                <tr key={spec.label[locale]} className="border-b border-line">
+                <tr key={spec.label[locale]} className="border-b-2 border-line">
                   <th
                     scope="row"
                     className="w-1/3 py-3 pr-4 align-top font-heading font-semibold text-ink"
@@ -188,7 +197,7 @@ export default async function ProductPage({
             .filter((item) => !isPlaceholder(item[locale]))
             .map((item) => (
             <li key={item[locale]} className="prose-body flex gap-3">
-              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+              <span aria-hidden className="mt-2 h-2 w-2 shrink-0 bg-primary" />
               <span>{item[locale]}</span>
             </li>
           ))}
@@ -210,7 +219,7 @@ export default async function ProductPage({
       </Section>
 
       {/* ------------------------------------------------------- Bottom CTA band */}
-      <section className="bg-primary">
+      <section className="on-enamel bg-primary">
         <div className="container-page py-12 sm:py-16">
           <h2 className="font-heading text-2xl text-primary-contrast sm:text-3xl">
             {t('product.bottomCtaTitle')}
@@ -221,13 +230,13 @@ export default async function ProductPage({
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href={`/demo?product=${product.slug}`}
-              className="btn min-h-[44px] bg-surface text-primary hover:bg-sand"
+              className="btn-quiet"
             >
               {t('common.bookDemo')}
             </Link>
             <Link
               href="/#products"
-              className="btn min-h-[44px] border border-primary-contrast/60 text-primary-contrast hover:bg-primary-hover"
+              className="btn-on-enamel"
             >
               {t('common.backToProducts')}
             </Link>

@@ -31,11 +31,20 @@ export function Section({
         {(title || lead) && (
           <Reveal>
             {title && (
-              <h2 className={`font-heading text-2xl sm:text-3xl ${headingClassName}`}>
+              <h2
+                /*
+                 * One display voice for the whole page. The hero sets the
+                 * register; a section heading three steps smaller made the
+                 * middle of the page read as a different site.
+                 */
+                className={`font-heading text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05] ${headingClassName}`}
+              >
                 {title}
               </h2>
             )}
-            {lead && <p className="prose-body mt-3 max-w-2xl">{lead}</p>}
+            {lead && (
+              <p className="prose-body mt-4 max-w-[58ch] text-lg">{lead}</p>
+            )}
           </Reveal>
         )}
         {children && (

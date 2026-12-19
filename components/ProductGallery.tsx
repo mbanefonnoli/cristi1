@@ -49,7 +49,7 @@ export function ProductGallery({
         labels={labels}
         fallback={
           active ? (
-            <div className="relative aspect-square w-full overflow-hidden rounded-card border border-line bg-sand">
+            <div className="relative aspect-square w-full overflow-hidden rounded-card border-2 border-line bg-sand">
               <Image
                 src={active.src}
                 alt={active.alt}

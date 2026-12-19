@@ -13,3 +13,6 @@ next-env.d.ts
 # Cloudflare / OpenNext
 .open-next
 .wrangler
+
+# Impeccable capture output — regenerated, never reviewed as source
+.impeccable/shots/

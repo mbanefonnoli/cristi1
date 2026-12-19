@@ -28,7 +28,9 @@ export function Header({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+    <header // Solid, not translucent: glaze is opaque, and a blurred bar
+      // would be the one soft thing on a page made of pressed steel.
+      className="sticky top-0 z-40 border-b-2 border-line bg-surface">
       <div className="container-page flex min-h-[64px] items-center justify-between gap-4 py-3">
         <Link
           href="/"
@@ -43,7 +45,7 @@ export function Header({ locale }: { locale: Locale }) {
             <Link
               key={item.href}
               href={item.href}
-              className="link-underline flex min-h-[44px] items-center text-base text-muted transition-colors hover:text-primary"
+              className="link-underline flex min-h-[44px] items-center text-base text-ink"
             >
               {item.label}
             </Link>
@@ -57,7 +59,15 @@ export function Header({ locale }: { locale: Locale }) {
             space. It reappears in the hero and the footer, so it is never
             lost on a phone.
           */}
-          <PartnerBadge size="compact" className="hidden xl:inline-flex" />
+          {/*
+            Wrapped rather than given a `hidden` class of its own: the badge
+            sets its own `inline-flex`, and two display utilities on one
+            element resolve by stylesheet order, not by class order — which
+            is how it was leaking onto phones.
+          */}
+          <span className="hidden xl:block">
+            <PartnerBadge size="compact" />
+          </span>
           <LanguageSwitcher locale={locale} />
           <Link href="/demo" className="btn-primary hidden md:inline-flex">
             {t('common.bookDemoShort')}
@@ -87,7 +97,7 @@ export function Header({ locale }: { locale: Locale }) {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="border-t border-line bg-surface lg:hidden"
+          className="border-t-2 border-line bg-surface lg:hidden"
         >
           <ul className="container-page flex flex-col py-2">
             {navItems.map((item) => (

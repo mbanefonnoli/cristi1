@@ -41,7 +41,7 @@ function PostRow({ post }: { post: Post }) {
           className={`shrink-0 rounded-control px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
             post.published
               ? 'bg-primary text-primary-contrast'
-              : 'border border-line bg-sand text-muted'
+              : 'border-2 border-line bg-sand text-ink'
           }`}
         >
           {post.published ? 'Published' : 'Draft'}
@@ -116,17 +116,17 @@ export default async function AdminPostsPage({
       </header>
 
       {deleted && (
-        <p role="status" className="mt-6 rounded-control border border-line bg-sand px-4 py-3 text-sm">
+        <p role="status" className="mt-6 rounded-control border-2 border-line bg-sand px-4 py-3 text-sm">
           Post deleted.
         </p>
       )}
 
       {loadError ? (
-        <p className="mt-10 rounded-card border border-danger bg-danger/5 p-5 text-sm text-danger">
+        <p className="mt-10 rounded-card border-2 border-danger bg-danger/5 p-5 text-sm text-danger">
           {loadError}
         </p>
       ) : posts.length === 0 ? (
-        <p className="mt-10 text-muted">
+        <p className="cell-empty mt-10 block">
           No posts yet. Use “Write a new post” to start one.
         </p>
       ) : (

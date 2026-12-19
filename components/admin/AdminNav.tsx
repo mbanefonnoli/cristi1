@@ -5,7 +5,7 @@ export function AdminNav({ current }: { current: 'leads' | 'posts' }) {
   const item = (active: boolean) =>
     active
       ? 'inline-flex min-h-[44px] items-center rounded-control bg-primary px-4 text-sm font-medium text-primary-contrast'
-      : 'inline-flex min-h-[44px] items-center rounded-control border border-line bg-surface px-4 text-sm font-medium text-muted';
+      : 'inline-flex min-h-[44px] items-center rounded-control border-2 border-line bg-surface px-4 text-sm font-medium text-ink';
 
   return (
     <nav aria-label="Admin sections" className="mb-8 flex flex-wrap gap-2">

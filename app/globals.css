@@ -2,37 +2,58 @@
 
 /*
  * ---------------------------------------------------------------------------
- * Brand tokens — the only place colours, radii and fonts are defined.
- * Cristi has not finalised branding, so changing a value here changes it
- * everywhere. Do not hard-code hex values in components.
+ * PureWaveLiving — enamelware
+ *
+ * The world is Romanian enamelware: the chipped white oală with the cobalt
+ * rim in every kitchen on this coast. Three rules hold it together, and
+ * breaking any one of them collapses it back into a generic card layout:
+ *
+ *   1. COBALT IS A FIELD, NOT AN ACCENT. It carries whole regions. If it
+ *      only ever appears on buttons, this is not the world any more.
+ *   2. ONE LINE INK, AND IT INVERTS. Every panel edge carries a 2px rim.
+ *      On milk the rim is iron — the dark metal showing at a chip. On an
+ *      enamel field the rim is milk, the white glaze edge. Measured: iron
+ *      on cobalt is 1.58:1 and invisible, so the inversion is not a
+ *      stylistic choice, it is the only version anyone can see.
+ *   3. NO SHADOWS, ANYWHERE. Glaze is fused to steel. It reflects; it does
+ *      not float. A drop shadow here is the SaaS card kit wearing enamel.
+ *
+ * Radius is 4px. Enamelware is pressed steel: edges are hard, not pillowy.
+ *
+ * Every pairing below was measured before it was committed:
+ *   milk on cobalt 10.34:1 · iron on milk 16.37:1 · muted on milk 7.23:1
+ *   white on signal 6.41:1 · signal on milk 5.88:1 · milk rim on cobalt 10.34:1
  * ---------------------------------------------------------------------------
  */
 @theme {
-  /* Brand */
-  --color-primary: #2f5d50;
-  --color-primary-hover: #26483f;
-  --color-primary-contrast: #ffffff;
+  /* The enamel field. Carries whole regions, never just a button. */
+  --color-primary: #1b3a6b;
+  --color-primary-hover: #15305a;
+  --color-primary-contrast: #f7f5f0;
+  /* A deeper firing of the same enamel, for a second field. */
+  --color-deep: #132a4e;
 
   /* Text */
-  --color-ink: #1f1f1f;
-  --color-muted: #45413b;
+  --color-ink: #14181c;
+  --color-muted: #4a5260;
 
   /* Surfaces */
-  --color-surface: #ffffff;
-  --color-sand: #f5f3ef;
-  --color-line: #d9d6d0;
+  --color-surface: #f7f5f0;
+  --color-sand: #eeebe4;
+  --color-line: #14181c;
 
-  /* Feedback */
-  --color-danger: #8f2d1f;
-  --color-success: #2f5d50;
+  /* Live now, and nothing else. The other classic enamel colour. */
+  --color-signal: #b4291f;
+  --color-danger: #b4291f;
+  --color-success: #1b3a6b;
 
-  /* Radii — rounded 8–12px */
-  --radius-card: 12px;
-  --radius-control: 8px;
+  /* Pressed steel. */
+  --radius-card: 4px;
+  --radius-control: 4px;
 
-  /* Type */
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Franklin Gothic is the voice of painted enamel advertising plates. */
+  --font-heading: var(--font-libre-franklin), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -45,7 +66,6 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-body);
-    /* Room for the sticky mobile action bar. */
     padding-bottom: env(safe-area-inset-bottom);
   }
 
@@ -54,40 +74,28 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   /*
-   * Visible focus ring on every interactive element (WCAG 2.4.7).
-   *
-   * Two-tone on purpose. A single green ring disappeared completely against
-   * the green CTA bands at the foot of the product and offices pages —
-   * green on green is about 1:1, so a keyboard user tabbing to the highest
-   * intent button on the page saw nothing at all.
-   *
-   * The white outline carries the shape and the green halo sits outside it,
-   * so one rule survives both a light ground and the primary ground without
-   * needing a per-section override to remember.
+   * Focus ring in signal red, which appears on no other resting state, so a
+   * focused control is never confusable with a hovered one. The halo colour
+   * flips on an enamel field — a single-colour ring vanishes into whichever
+   * ground matches it.
    */
   :focus-visible {
-    outline: 3px solid var(--color-primary-contrast);
+    outline: 3px solid var(--color-signal);
     outline-offset: 2px;
-    box-shadow: 0 0 0 6px var(--color-primary);
+    box-shadow: 0 0 0 6px var(--color-surface);
     border-radius: 2px;
   }
 
-  /*
-   * On the green bands the two tones swap, so the ring reads as green inside
-   * a white halo instead of vanishing into its own background.
-   */
-  .bg-primary :focus-visible {
-    outline-color: var(--color-primary);
-    box-shadow: 0 0 0 6px var(--color-primary-contrast);
+  .on-enamel :focus-visible {
+    box-shadow: 0 0 0 6px var(--color-primary);
   }
 
-  /* Respect the user's motion preference everywhere (WCAG 2.3.3). */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -103,25 +111,63 @@
   }
 }
 
-@utility btn {
-  /* Minimum 44px touch target on every primary control. */
-  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-5 py-3 text-base font-medium transition-colors;
+/*
+ * The speckle (stropit) — flecked white on cobalt, the commonest Romanian
+ * enamel finish. Used ONCE, in the hero field. Repeating it everywhere turns
+ * a material into wallpaper.
+ */
+@utility enamel-speckle {
+  background-color: var(--color-primary);
+  background-image:
+    radial-gradient(circle at 12% 28%, rgb(247 245 240 / 0.22) 0 1.1px, transparent 1.2px),
+    radial-gradient(circle at 68% 12%, rgb(247 245 240 / 0.16) 0 1.4px, transparent 1.5px),
+    radial-gradient(circle at 37% 74%, rgb(247 245 240 / 0.2) 0 0.9px, transparent 1px),
+    radial-gradient(circle at 85% 61%, rgb(247 245 240 / 0.14) 0 1.2px, transparent 1.3px),
+    radial-gradient(circle at 53% 41%, rgb(247 245 240 / 0.1) 0 1.6px, transparent 1.7px);
+  background-size: 190px 170px, 230px 210px, 160px 150px, 270px 240px, 310px 290px;
 }
 
+/* A panel is a distinct surface laid on the enamel. It is earned, never
+   applied to every group — rule 3 of the direction contract. */
+@utility panel {
+  @apply rounded-card border-2 border-line bg-surface;
+}
+
+@utility rim {
+  @apply border-2 border-line;
+}
+
+/* Rim drawn in glaze, for anything sitting directly on the enamel field. */
+@utility rim-glaze {
+  border: 2px solid var(--color-primary-contrast);
+}
+
+/* 44px minimum on every control. */
 @utility btn-primary {
-  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control bg-primary px-5 py-3 text-base font-medium text-primary-contrast transition-colors hover:bg-primary-hover;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border-2 px-5 py-3 text-base font-semibold transition-colors;
+  background-color: var(--color-signal);
+  border-color: var(--color-ink);
+  color: #ffffff;
 }
 
 @utility btn-secondary {
-  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border border-primary bg-transparent px-5 py-3 text-base font-medium text-primary transition-colors hover:bg-sand;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border-2 border-line bg-transparent px-5 py-3 text-base font-semibold text-ink transition-colors;
 }
 
 @utility btn-quiet {
-  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border border-line bg-surface px-5 py-3 text-base font-medium text-ink transition-colors hover:bg-sand;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border-2 border-line bg-surface px-5 py-3 text-base font-medium text-ink transition-colors;
+}
+
+/* On an enamel field every control draws its rim in glaze instead. */
+@utility btn-on-enamel {
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-5 py-3 text-base font-semibold transition-colors;
+  background-color: transparent;
+  border: 2px solid var(--color-primary-contrast);
+  color: var(--color-primary-contrast);
 }
 
 @utility card {
-  @apply rounded-card border border-line bg-surface;
+  @apply rounded-card border-2 border-line bg-surface;
 }
 
 @utility container-page {
@@ -132,64 +178,83 @@
   @apply text-base leading-relaxed text-muted;
 }
 
-/* Grey box standing in for a photo Cristi will supply later. */
-@utility photo-placeholder {
-  @apply flex items-center justify-center rounded-card border border-dashed border-line bg-sand p-6 text-center text-sm text-muted;
+/*
+ * An empty cell, drawn as deliberately as a filled one, so an absence reads
+ * as designed rather than broken. This is the discipline donated by the
+ * seven-segment challenger, whose unlit segments are drawn with the same
+ * care as the lit ones.
+ */
+@utility cell-empty {
+  @apply rounded-card border-2 border-dashed bg-sand p-5 text-sm text-muted;
+  border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
 }
 
-/* ---------------------------------------------------------------------------
- * Motion
- *
- * Everything here is wrapped so that a visitor who has asked their OS for
- * reduced motion gets the static site. The global reduce rule in @layer base
- * already neutralises durations; these utilities add intent on top of it:
- * movement only ever happens in response to hover, focus or first scroll-in,
- * never on a loop and never on page load.
- * ------------------------------------------------------------------------ */
-
-@utility card-interactive {
-  @apply rounded-card border border-line bg-surface transition-[transform,box-shadow,border-color] duration-300 ease-out;
+@utility photo-placeholder {
+  @apply flex items-center justify-center rounded-card border-2 border-dashed bg-sand p-6 text-center text-sm text-muted;
+  border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .card-interactive:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-line));
-    box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--color-ink) 55%, transparent);
-  }
-
-  /* Product and scene photos ease in slightly on hover of their card. */
-  .card-interactive img {
-    transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-
-  .card-interactive:hover img {
-    transform: scale(1.035);
-  }
-
-  /* Primary buttons gain a touch of lift, so a tap target feels live. */
-  .btn-primary,
-  .btn-secondary,
-  .btn-quiet {
-    transition:
-      background-color 200ms ease,
-      color 200ms ease,
-      transform 200ms ease,
-      box-shadow 200ms ease;
-  }
-
+  /*
+   * State reads as enamel lighting, never as a card lifting. No translate,
+   * no shadow — the glaze changes, the object stays put.
+   */
   .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px -10px color-mix(in oklab, var(--color-primary) 80%, transparent);
+    background-color: #9c2219;
   }
 
-  .btn-primary:active,
-  .btn-secondary:active,
-  .btn-quiet:active {
-    transform: translateY(0);
+  .btn-secondary:hover,
+  .btn-quiet:hover {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+    border-color: var(--color-ink);
   }
 
-  /* Underline that draws in from the left on nav links. */
+  /*
+   * A milk button laid on an enamel field shades to sand instead of
+   * inverting: inverting it to cobalt would dissolve it into its own ground.
+   */
+  .on-enamel .btn-quiet:hover,
+  .on-enamel .btn-secondary:hover {
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .btn-on-enamel:hover {
+    background-color: var(--color-primary-contrast);
+    color: var(--color-primary);
+  }
+
+  .panel-lit,
+  .card-interactive {
+    transition: background-color 220ms ease-out, color 220ms ease-out;
+  }
+
+  /*
+   * Full inversion — milk panel becomes cobalt field — is reserved for panels
+   * that hold no controls of their own. Inverting a panel that contains an
+   * iron-rimmed button would put iron on cobalt at 1.58:1 and delete the
+   * button, which is rule 2 of the header comment failing in practice.
+   */
+  .panel-lit:hover {
+    background-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+  }
+
+  .panel-lit:hover .prose-body {
+    color: color-mix(in oklab, var(--color-primary-contrast) 84%, transparent);
+  }
+
+  /*
+   * A panel that holds its own links and buttons shifts one step of glaze
+   * instead: milk to sand. Ink stays ink, every nested control keeps its
+   * measured contrast, and the object still answers the pointer.
+   */
+  .card-interactive:hover {
+    background-color: var(--color-sand);
+  }
+
   .link-underline {
     position: relative;
   }
@@ -198,17 +263,27 @@
     content: '';
     position: absolute;
     left: 0;
-    bottom: 0.35rem;
-    height: 1.5px;
+    bottom: 0.3rem;
+    height: 2px;
     width: 100%;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition: transform 200ms steps(4);
   }
 
   .link-underline:hover::after,
   .link-underline:focus-visible::after {
     transform: scaleX(1);
   }
+}
+
+/*
+ * A panel that responds to the pointer by lighting its glaze. Same rim, same
+ * radius, same position — the object never moves, because enamel is fused to
+ * steel. The lighting itself lives with `.panel-lit` in the reduced-motion
+ * guard below, so the two can never drift apart.
+ */
+@utility card-interactive {
+  @apply panel;
 }

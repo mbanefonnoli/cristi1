@@ -9,7 +9,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const field =
-  'mt-2 w-full rounded-control border border-line bg-surface px-3 py-2 text-base';
+  'mt-2 w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-base';
 
 /**
  * The post editor.
@@ -133,7 +133,7 @@ export function PostEditor({
           defaultValue={post?.body ?? ''}
           className={`${field} font-mono text-sm`}
         />
-        <div className="mt-2 rounded-control border border-line bg-sand p-4 text-sm text-muted">
+        <div className="mt-2 rounded-control border-2 border-line bg-sand p-4 text-sm text-muted">
           <p className="font-semibold text-ink">Formatting</p>
           <ul className="mt-2 space-y-1">
             <li>
@@ -174,7 +174,7 @@ export function PostEditor({
         />
       </div>
 
-      <div className="rounded-card border border-line p-4">
+      <div className="rounded-card border-2 border-line p-4">
         <label className="flex min-h-[44px] items-start gap-3">
           <input
             type="checkbox"

@@ -90,7 +90,7 @@ export default async function BlogIndexPage({
                 className={
                   filter.active
                     ? 'inline-flex min-h-[44px] items-center rounded-control bg-primary px-4 text-sm font-medium text-primary-contrast'
-                    : 'inline-flex min-h-[44px] items-center rounded-control border border-line px-4 text-sm font-medium text-muted hover:bg-sand'
+                    : 'inline-flex min-h-[44px] items-center rounded-control border-2 border-line px-4 text-sm font-medium text-ink hover:bg-sand'
                 }
               >
                 {filter.label}
@@ -101,7 +101,8 @@ export default async function BlogIndexPage({
       </nav>
 
       {posts.length === 0 ? (
-        <p className="prose-body mt-10">{t('empty')}</p>
+        /* A drawn absence, not a gap. See the home page for the rule. */
+        <p className="cell-empty mt-10 block">{t('empty')}</p>
       ) : (
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
@@ -110,7 +111,7 @@ export default async function BlogIndexPage({
                 {t(`categories.${post.category}`)}
               </p>
               <h2 className="mt-2 font-heading text-lg font-semibold">
-                <Link href={`/blog/${post.slug}`} className="hover:text-primary">
+                <Link href={`/blog/${post.slug}`} className="link-underline">
                   {post.title}
                 </Link>
               </h2>

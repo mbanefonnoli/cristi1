@@ -9,71 +9,78 @@
  * Workers where that is one more thing to go wrong for an image that never
  * changes.
  *
- * The mark is the same droplet-and-house as components/Logo.tsx. If that
- * changes, change it here too and re-run.
+ * The mark is the same enamel plate and two waves as components/Logo.tsx.
+ * If that changes, change it here too and re-run.
+ *
+ * The OG card is a cobalt enamel field, because it is the first thing most
+ * visitors see: Cristi sends the link on WhatsApp, and the preview should
+ * already be the page they are about to open.
  */
 
 import { writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
-const PRIMARY = '#2f5d50';
-const INK = '#1f1f1f';
-const MUTED = '#45413b';
-const SAND = '#f5f3ef';
-const LINE = '#d9d6d0';
+const COBALT = '#1b3a6b';
+const MILK = '#f7f5f0';
+const IRON = '#14181c';
+const SIGNAL = '#b4291f';
 
-/** The logo path data, shared by every asset. */
+/**
+ * The logo path data, shared by every asset: a rimmed plate with two waves.
+ * Strokes only, so the mark inverts by swapping one colour.
+ */
 const mark = (stroke, width = 2.4) => `
-  <path d="M20 3.5c0 0 11.5 11.2 11.5 19.1C31.5 29.4 26.3 34.5 20 34.5S8.5 29.4 8.5 22.6C8.5 14.7 20 3.5 20 3.5Z"
-        fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round"/>
-  <path d="M14.2 22.8 20 17.6l5.8 5.2"
-        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16.1 23.4v6.1h7.8v-6.1"
-        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="4.2" y="4.2" width="31.6" height="31.6" rx="2.5"
+        fill="none" stroke="${stroke}" stroke-width="${width}"/>
+  <path d="M10.5 17.5q4.75-5 9.5 0t9.5 0"
+        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round"/>
+  <path d="M10.5 25.5q4.75-5 9.5 0"
+        fill="none" stroke="${stroke}" stroke-width="${width - 0.2}" stroke-linecap="round"/>
 `;
 
 // ------------------------------------------------------------- favicon.svg
 // Scalable, a few hundred bytes, and sharp at every size a browser asks for.
+// At 16px the plate rim and the tab's own edge would fight, so the favicon
+// drops the rim and keeps the waves — the one part still legible that small.
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="8" fill="${PRIMARY}"/>
-  <g transform="translate(20 20) scale(0.78) translate(-20 -20)">
-    ${mark('#ffffff', 2.8)}
-  </g>
+  <rect width="40" height="40" rx="4" fill="${COBALT}"/>
+  <path d="M8 17.5q6-6 12 0t12 0" fill="none" stroke="${MILK}" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M8 26q6-6 12 0" fill="none" stroke="${MILK}" stroke-width="3.4" stroke-linecap="round"/>
 </svg>`;
 
 // ----------------------------------------------------------- apple-icon.png
 // iOS ignores transparency and adds its own corners, so paint the full square.
 const appleIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 40 40">
-  <rect width="40" height="40" fill="${PRIMARY}"/>
-  <g transform="translate(20 20) scale(0.74) translate(-20 -20)">
-    ${mark('#ffffff', 2.8)}
-  </g>
+  <rect width="40" height="40" fill="${COBALT}"/>
+  <path d="M8 17.5q6-6 12 0t12 0" fill="none" stroke="${MILK}" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M8 26q6-6 12 0" fill="none" stroke="${MILK}" stroke-width="3.4" stroke-linecap="round"/>
 </svg>`;
 
 // ------------------------------------------------------ opengraph-image.png
-// What someone sees when Cristi sends the link on WhatsApp. Kept to the mark,
-// the name and one plain line — no claims, nothing that needs translating.
+// What someone sees when Cristi sends the link on WhatsApp. The enamel field,
+// the name, one plain line and the phone number — no claims, nothing that
+// needs translating. The number is on the card for the same reason it is in
+// the hero: the offer is a person you can call.
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="${SAND}"/>
-  <rect x="0" y="0" width="1200" height="10" fill="${PRIMARY}"/>
+  <rect width="1200" height="630" fill="${COBALT}"/>
 
-  <g transform="translate(96 150) scale(3.4)">
-    ${mark(PRIMARY, 2.4)}
+  <g transform="translate(96 84) scale(2.2)">
+    ${mark(MILK, 2.4)}
   </g>
 
-  <text x="96" y="340" font-family="Verdana, DejaVu Sans, sans-serif"
-        font-size="62" font-weight="700" fill="${INK}">PureWaveLiving</text>
+  <text x="96" y="270" font-family="Verdana, DejaVu Sans, sans-serif"
+        font-size="64" font-weight="700" fill="${MILK}">PureWaveLiving</text>
 
-  <text x="96" y="404" font-family="Verdana, DejaVu Sans, sans-serif"
-        font-size="29" fill="${MUTED}">Kangen water machines in Constan&#539;a</text>
+  <text x="96" y="336" font-family="Verdana, DejaVu Sans, sans-serif"
+        font-size="30" fill="${MILK}" opacity="0.85">Kangen water machines in Constan&#539;a</text>
 
-  <line x1="96" y1="458" x2="1104" y2="458" stroke="${LINE}" stroke-width="2"/>
+  <text x="96" y="446" font-family="Verdana, DejaVu Sans, sans-serif"
+        font-size="52" font-weight="700" fill="${MILK}">+40 727 284 658</text>
+  <rect x="96" y="466" width="512" height="4" fill="${MILK}"/>
 
-  <text x="96" y="512" font-family="Verdana, DejaVu Sans, sans-serif"
-        font-size="26" fill="${MUTED}">Free demo at your home or workplace</text>
-
-  <text x="96" y="556" font-family="Verdana, DejaVu Sans, sans-serif"
-        font-size="26" fill="${PRIMARY}" font-weight="700">purewaveliving.com</text>
+  <rect x="96" y="520" width="548" height="62" fill="${SIGNAL}" stroke="${IRON}" stroke-width="3"/>
+  <text x="124" y="561" font-family="Verdana, DejaVu Sans, sans-serif"
+        font-size="26" font-weight="700" fill="#ffffff">Free demo &#183; purewaveliving.com</text>
 </svg>`;
 
 await writeFile('app/icon.svg', favicon);

@@ -11,7 +11,7 @@ export function FaqAccordion({
   items: { question: string; answer: string }[];
 }) {
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-card border border-line">
+    <ul className="divide-y-2 divide-line overflow-hidden rounded-card border-2 border-line">
       {items.map((item) => (
         <li key={item.question}>
           <details className="group">

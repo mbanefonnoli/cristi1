@@ -36,7 +36,7 @@ function LeadCard({ lead }: { lead: LeadRow }) {
             {formatDateTime(lead.created_at)} · {lead.locale.toUpperCase()}
           </p>
         </div>
-        <span className="rounded-control border border-line bg-sand px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+        <span className="rounded-control border-2 border-line bg-sand px-3 py-1 text-xs font-semibold uppercase tracking-wide">
           {STATUS_LABELS[lead.status] ?? lead.status}
         </span>
       </header>
@@ -116,7 +116,7 @@ function LeadCard({ lead }: { lead: LeadRow }) {
               id={`status-${lead.id}`}
               name="status"
               defaultValue={lead.status}
-              className="mt-1 min-h-[44px] w-full rounded-control border border-line bg-surface px-3"
+              className="mt-1 min-h-[44px] w-full rounded-control border-2 border-line bg-surface px-3"
             >
               {LEAD_STATUSES.map((status) => (
                 <option key={status} value={status}>
@@ -143,7 +143,7 @@ function LeadCard({ lead }: { lead: LeadRow }) {
             name="notes"
             rows={3}
             defaultValue={lead.notes ?? ''}
-            className="mt-1 w-full rounded-control border border-line bg-surface px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-control border-2 border-line bg-surface px-3 py-2 text-sm"
           />
           <button type="submit" className="btn-quiet mt-2">
             Save notes
@@ -202,7 +202,7 @@ export default async function AdminPage({
               className={
                 !activeStatus
                   ? 'inline-flex min-h-[44px] items-center rounded-control bg-primary px-4 text-sm font-medium text-primary-contrast'
-                  : 'inline-flex min-h-[44px] items-center rounded-control border border-line bg-surface px-4 text-sm font-medium text-muted'
+                  : 'inline-flex min-h-[44px] items-center rounded-control border-2 border-line bg-surface px-4 text-sm font-medium text-ink'
               }
             >
               All
@@ -216,7 +216,7 @@ export default async function AdminPage({
                 className={
                   activeStatus === candidate
                     ? 'inline-flex min-h-[44px] items-center rounded-control bg-primary px-4 text-sm font-medium text-primary-contrast'
-                    : 'inline-flex min-h-[44px] items-center rounded-control border border-line bg-surface px-4 text-sm font-medium text-muted'
+                    : 'inline-flex min-h-[44px] items-center rounded-control border-2 border-line bg-surface px-4 text-sm font-medium text-ink'
                 }
               >
                 {STATUS_LABELS[candidate]}
@@ -227,11 +227,11 @@ export default async function AdminPage({
       </nav>
 
       {loadError ? (
-        <p className="mt-10 rounded-card border border-danger bg-danger/5 p-5 text-sm text-danger">
+        <p className="mt-10 rounded-card border-2 border-danger bg-danger/5 p-5 text-sm text-danger">
           {loadError}
         </p>
       ) : leads.length === 0 ? (
-        <p className="mt-10 text-muted">No leads yet.</p>
+        <p className="cell-empty mt-10 block">No leads yet.</p>
       ) : (
         <div className="mt-8 space-y-6">
           {leads.map((lead) => (

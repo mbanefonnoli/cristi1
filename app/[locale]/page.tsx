@@ -69,6 +69,13 @@ export default async function HomePage({
   const waterWord =
     numberWord[locale][productCounts.ionizer] ?? String(productCounts.ionizer);
 
+  /*
+   * Rank is the product kind, nothing else. See ProductCard for why those are
+   * the only two variables this world ranks with.
+   */
+  const leadProducts = products.filter((p) => p.kind === 'ionizer');
+  const asideProducts = products.filter((p) => p.kind !== 'ionizer');
+
   const steps = [
     { title: t('home.howStep1Title'), body: t('home.howStep1Body') },
     { title: t('home.howStep2Title'), body: t('home.howStep2Body') },
@@ -77,16 +84,38 @@ export default async function HomePage({
 
   return (
     <>
-      {/* ---------------------------------------------------------------- Hero */}
-      <section className="bg-sand">
-        <div className="container-page grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:items-center lg:py-24">
+      {/* ---------------------------------------------------------------- Hero
+        The enamel field IS the image. No photograph here: a stock kitchen
+        would say less than the surface itself, and the one thing worth
+        showing — Cristi — does not exist as a photograph yet.
+
+        The phone number sits at display scale beside the headline because
+        the proposition is literally "someone you can call". Burying it in a
+        footer would contradict the sentence above it.
+      */}
+      <section className="on-enamel enamel-speckle text-primary-contrast">
+        <div className="container-page py-16 sm:py-24 lg:py-32">
           <Reveal>
-            <h1 className="font-heading text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            <h1 className="max-w-[18ch] font-heading text-[clamp(2.25rem,7vw,5.25rem)] leading-[0.95]">
               {t('home.heroTitle')}
             </h1>
-            <p className="prose-body mt-5 max-w-xl text-lg">{t('home.heroBody')}</p>
-            {/* Both CTAs sit above the fold at 375px. */}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+
+            {/* The number, as a plate. Same register as the headline. */}
+            <a
+              href={telHref}
+              className="mt-8 inline-flex min-h-[44px] items-baseline gap-3 border-b-[3px] border-primary-contrast pb-1 font-heading text-[clamp(1.5rem,4.5vw,2.75rem)] leading-none text-primary-contrast"
+            >
+              {site.phoneDisplay}
+            </a>
+
+            <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-primary-contrast/85">
+              {t('home.heroBody')}
+            </p>
+          </Reveal>
+
+          {/* The milk-glaze panel carrying the actions, laid on the enamel. */}
+          <Reveal delay={120}>
+            <div className="panel mt-10 inline-flex max-w-full flex-col gap-3 p-5 sm:flex-row sm:items-center">
               <Link href="/demo" className="btn-primary">
                 {t('common.bookDemo')}
               </Link>
@@ -94,15 +123,10 @@ export default async function HomePage({
                 {t('common.callCristi')}
               </a>
             </div>
-            <PartnerBadge className="mt-6" />
           </Reveal>
-          <Reveal delay={120}>
-            <SitePhoto
-              src="/site/hero.webp"
-              alt={t('common.heroPhotoAlt')}
-              ratio="aspect-[4/3]"
-              priority
-            />
+
+          <Reveal delay={200}>
+            <PartnerBadge on="enamel" className="mt-10" />
           </Reveal>
         </div>
       </section>
@@ -116,36 +140,62 @@ export default async function HomePage({
           bathing: productCounts.bathing,
         })}
       >
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
+        {/*
+          Two ranks, drawn with panel size and field colour only. The split is
+          the product-kind distinction, not a sales ordering: the ionizers are
+          the drinking-water machines, and the other two are emphatically not.
+        */}
+        <ul className="grid gap-6 lg:grid-cols-2">
+          {leadProducts.map((product) => (
             <li key={product.slug}>
               <ProductCard product={product} locale={locale} />
             </li>
           ))}
         </ul>
+        {asideProducts.length > 0 && (
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+            {asideProducts.map((product) => (
+              <li key={product.slug}>
+                <ProductCard product={product} locale={locale} rank="aside" />
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
 
-      {/* ------------------------------------------------------ Monthly payments */}
-      <Section id="monthly" tone="sand">
-        <div className="card mx-auto max-w-3xl p-6 sm:p-10">
-          <h2 className="font-heading text-2xl sm:text-3xl">
-            {t('home.monthlyTitle')}
-          </h2>
-          <p className="prose-body mt-4">{t('home.monthlyBody')}</p>
-          <Link href="/demo?monthly=1" className="btn-primary mt-6">
-            {t('home.monthlyCta')}
-          </Link>
+      {/* ------------------------------------------------------ Monthly payments
+        A cobalt band, not a card on sand. Rule 1: the enamel has to carry
+        whole regions or it is only an accent — and "can I pay monthly?" is
+        the question that decides this sale, so it gets a region.
+      */}
+      <section
+        id="monthly"
+        className="on-enamel scroll-mt-24 bg-primary py-14 text-primary-contrast sm:py-20"
+      >
+        <div className="container-page">
+          <Reveal>
+            <h2 className="max-w-[16ch] font-heading text-3xl sm:text-4xl">
+              {t('home.monthlyTitle')}
+            </h2>
+            <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-primary-contrast/85">
+              {t('home.monthlyBody')}
+            </p>
+            <Link href="/demo?monthly=1" className="btn-on-enamel mt-7">
+              {t('home.monthlyCta')}
+            </Link>
+          </Reveal>
         </div>
-      </Section>
+      </section>
 
       {/* ------------------------------------------------------- How a demo works */}
       <Section id="how" title={t('home.howTitle')}>
         <ol className="grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title} className="card-interactive p-6">
+              {/* A stamped plate, not a pill. Enamelware has no round chips. */}
               <span
                 aria-hidden
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-heading text-base font-semibold text-primary-contrast"
+                className="flex h-11 w-11 items-center justify-center rounded-control bg-primary font-heading text-lg text-primary-contrast"
               >
                 {index + 1}
               </span>
@@ -160,8 +210,8 @@ export default async function HomePage({
 
       {/* --------------------------------------------------------- Online demo */}
       <Section id="online" tone="sand">
-        <div className="card mx-auto max-w-3xl p-6 sm:p-10">
-          <h2 className="font-heading text-2xl sm:text-3xl">
+        <div className="panel max-w-3xl p-6 sm:p-10">
+          <h2 className="font-heading text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.05]">
             {t('home.onlineTitle')}
           </h2>
           <p className="prose-body mt-4">{t('home.onlineBody')}</p>
@@ -175,7 +225,7 @@ export default async function HomePage({
       <Section id="offices">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="font-heading text-2xl sm:text-3xl">
+            <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05]">
               {t('home.officesTitle')}
             </h2>
             <p className="prose-body mt-4">{t('home.officesBody')}</p>
@@ -206,7 +256,12 @@ export default async function HomePage({
       {/* ---------------------------------------------------------------- Blog */}
       <Section id="blog" title={t('home.blogTitle')}>
         {latestPosts.length === 0 ? (
-          <p className="prose-body">{t('home.blogEmpty')}</p>
+          /*
+           * An absence gets drawn as deliberately as a presence: a blank
+           * enamel cell with its rim intact, not a sentence floating where
+           * three cards should be.
+           */
+          <p className="cell-empty block">{t('home.blogEmpty')}</p>
         ) : (
           <ul className="grid gap-6 md:grid-cols-3">
             {latestPosts.map((post) => (
@@ -217,7 +272,7 @@ export default async function HomePage({
                 <h3 className="mt-2 font-heading text-lg font-semibold">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="hover:text-primary"
+                    className="link-underline"
                   >
                     {post.title}
                   </Link>
@@ -252,7 +307,7 @@ export default async function HomePage({
             sizes="(min-width: 1024px) 320px, 100vw"
           />
           <div>
-            <h2 className="font-heading text-2xl sm:text-3xl">
+            <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05]">
               {t('home.aboutTitle')}
             </h2>
             <p className="prose-body mt-4 max-w-2xl">{t('home.aboutBody')}</p>
@@ -262,19 +317,32 @@ export default async function HomePage({
       )}
 
       {/* ------------------------------------------------------------- Contact */}
-      <Section
-        id="contact"
-        title={t('home.contactTitle')}
-        lead={t('home.contactBody')}
-      >
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href={telHref} className="btn-primary">
-            {t('common.call')} {site.phoneDisplay}
-          </a>
-          <a href={waHref()} className="btn-secondary">
+      <Section id="contact" tone="sand">
+        {/*
+          The page opened on a phone number at display scale and it closes on
+          one. Everything between is the argument; this is the act. Setting
+          the number at the same size as the heading is the whole positioning
+          in one typographic decision — it is a person, not a form.
+        */}
+        <h2 className="font-heading text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.05]">
+          {t('home.contactTitle')}
+        </h2>
+        <p className="prose-body mt-4 max-w-[58ch] text-lg">
+          {t('home.contactBody')}
+        </p>
+
+        <a
+          href={telHref}
+          className="mt-7 inline-flex min-h-[44px] items-baseline border-b-[3px] border-line pb-1 font-heading text-[clamp(1.75rem,4.5vw,3rem)] leading-none text-ink"
+        >
+          {site.phoneDisplay}
+        </a>
+
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={waHref()} className="btn-primary">
             {t('common.whatsapp')}
           </a>
-          <a href={mailtoHref} className="btn-quiet">
+          <a href={mailtoHref} className="btn-secondary">
             {t('common.email')}
           </a>
         </div>
@@ -283,7 +351,7 @@ export default async function HomePage({
           Alina's number is a fallback, not a second front door — hence the
           quieter treatment below the primary row rather than a fourth button.
         */}
-        <div className="card mt-8 max-w-2xl bg-sand p-5">
+        <div className="panel mt-8 max-w-2xl bg-sand p-5">
           <h3 className="font-heading text-base font-semibold text-ink">
             {t('home.secondaryContactTitle')}
           </h3>

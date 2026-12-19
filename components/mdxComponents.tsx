@@ -34,13 +34,14 @@ export const mdxComponents = {
   blockquote: (props: ComponentProps<'blockquote'>) => (
     <blockquote
       {...props}
-      className="border-l-4 border-line pl-4 italic text-muted"
+      /* A quote is a panel with a cobalt edge, not italic grey text. */
+      className="border-l-[6px] border-primary bg-sand py-3 pl-5 pr-4 text-ink"
     />
   ),
   code: (props: ComponentProps<'code'>) => (
-    <code {...props} className="rounded bg-sand px-1.5 py-0.5 text-sm" />
+    <code {...props} className="rounded-control border-2 border-line bg-sand px-1.5 py-0.5 text-sm" />
   ),
-  hr: () => <hr className="my-8 border-line" />,
+  hr: () => <hr className="my-8 border-t-2 border-line" />,
   img: ({ src, alt, width, height }: ComponentProps<'img'>) => {
     if (typeof src !== 'string') return null;
     return (
@@ -51,7 +52,7 @@ export const mdxComponents = {
         width={typeof width === 'number' ? width : 1200}
         height={typeof height === 'number' ? height : 800}
         sizes="(min-width: 768px) 768px, 100vw"
-        className="h-auto w-full rounded-card border border-line"
+        className="h-auto w-full rounded-card border-2 border-line"
       />
     );
   },

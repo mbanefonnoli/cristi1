@@ -31,7 +31,7 @@ export function SitePhoto({
 }) {
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-card border border-line bg-sand ${ratio} ${className}`}
+      className={`relative w-full overflow-hidden rounded-card border-2 border-line bg-sand ${ratio} ${className}`}
     >
       <Image
         src={src}

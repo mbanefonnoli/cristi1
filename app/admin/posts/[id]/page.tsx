@@ -45,7 +45,7 @@ export default async function EditPostPage({
       </p>
 
       {saved && (
-        <p role="status" className="mt-6 rounded-control border border-line bg-sand px-4 py-3 text-sm">
+        <p role="status" className="mt-6 rounded-control border-2 border-line bg-sand px-4 py-3 text-sm">
           Saved.
         </p>
       )}

@@ -3,27 +3,70 @@ import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import type { Product } from '@/content/products';
+import type { Product, ProductKind } from '@/content/products';
 import { PhotoPlaceholder } from './PhotoPlaceholder';
 
+const KIND_LABEL: Record<ProductKind, 'kindIonizer' | 'kindBathing' | 'kindAir'> = {
+  ionizer: 'kindIonizer',
+  bathing: 'kindBathing',
+  air: 'kindAir',
+};
+
+/**
+ * Two ranks, and only two signals carry the difference: panel size and field
+ * colour. Not also weight, not also a rule, not also a shadow.
+ *
+ *   `lead`  — a drinking-water ionizer. Milk-glaze panel, photograph, large.
+ *   `aside` — Anespa and emGuarde, which are NOT drinking-water machines.
+ *             Cobalt enamel field, compact, no photograph.
+ *
+ * The rank is therefore not a marketing judgement about which product matters
+ * more. It is the product-kind distinction from PRODUCT.md, drawn in the only
+ * two variables this world ranks with — which is why the kind label sits on
+ * the card and not in a footnote.
+ */
 export function ProductCard({
   product,
   locale,
+  rank = 'lead',
 }: {
   product: Product;
   locale: Locale;
+  rank?: 'lead' | 'aside';
 }) {
   const t = useTranslations('common');
+  const kindLabel = t(KIND_LABEL[product.kind]);
+
+  if (rank === 'aside') {
+    return (
+      <article className="on-enamel flex h-full flex-col rounded-card bg-primary p-5 text-primary-contrast">
+        <p className="text-xs uppercase tracking-[0.14em] text-primary-contrast/75">
+          {kindLabel}
+        </p>
+        <h3 className="mt-2 font-heading text-xl">{product.name}</h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-primary-contrast/85">
+          {product.tagline[locale]}
+        </p>
+        <Link
+          href={`/products/${product.slug}`}
+          className="btn-on-enamel mt-5 w-full"
+        >
+          {t('learnMore')}
+          <span className="sr-only"> — {product.name}</span>
+        </Link>
+      </article>
+    );
+  }
 
   return (
     <article className="card-interactive flex h-full flex-col overflow-hidden">
       {product.photosAvailable && product.images[0] ? (
-        <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-sand">
+        <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-line bg-sand">
           <Image
             src={product.images[0].src}
             alt={product.images[0].alt[locale]}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
@@ -31,17 +74,20 @@ export function ProductCard({
         <PhotoPlaceholder
           label={`${product.name} — ${t('photoPlaceholder')}`}
           ratio="aspect-[4/3]"
-          className="rounded-b-none border-0 border-b border-dashed"
+          className="rounded-b-none border-0 border-b-2 border-dashed"
         />
       )}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-heading text-lg font-semibold text-ink">
-          {product.name}
-        </h3>
-        <p className="prose-body mt-2 flex-1 text-sm">{product.tagline[locale]}</p>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-xs uppercase tracking-[0.14em] text-muted">
+          {kindLabel}
+        </p>
+        <h3 className="mt-2 font-heading text-2xl text-ink">{product.name}</h3>
+        <p className="prose-body mt-2 flex-1 text-base">
+          {product.tagline[locale]}
+        </p>
 
         {/* Shown on every card, as agreed in the wireframe. */}
-        <p className="mt-4 text-sm font-medium text-primary">
+        <p className="mt-5 text-sm font-semibold text-primary">
           {t('monthlyAvailable')}
         </p>
 

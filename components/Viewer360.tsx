@@ -98,7 +98,7 @@ export function Viewer360({
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onKeyDown={onKeyDown}
-        className="relative aspect-square w-full touch-none select-none overflow-hidden rounded-card border border-line bg-sand"
+        className="relative aspect-square w-full touch-none select-none overflow-hidden rounded-card border-2 border-line bg-sand"
       >
         {/*
           Every frame is rendered once and hidden with CSS so the browser
