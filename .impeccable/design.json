@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "title": "Design System: PureWaveLiving",
+  "seededFrom": {
+    "world": "romanian-enamelware",
+    "seed": "seed:f68bfd541b8d5260",
+    "candidate": "1 of 7, Romanian enamelware",
+    "surface": "app/[locale]/page.tsx",
+    "chosenOver": [
+      "assigned candidate 3 (Constanța port signage)",
+      "the glazier challenger"
+    ],
+    "raisedBy": [
+      "One rank system only (rw-manual-acetate-tab-board)",
+      "Absence drawn as deliberately as presence (signals-instruments-seven-segment-alarm-clock)",
+      "Nothing enclosed in a box by default (operate-c-cracktro-scroller-queue)"
+    ]
+  },
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#1b3a6b",
+        "tonalRamp": ["#0c1a30", "#132a4e", "#1b3a6b", "#224a86", "#2c5aa0", "#4674b8", "#7a9bce", "#b4c7e4"]
+      },
+      "cobalt-hover": {
+        "role": "primary-state",
+        "displayName": "Cobalt (hover)",
+        "canonical": "#15305a"
+      },
+      "deep": {
+        "role": "secondary",
+        "displayName": "Deep (second firing of cobalt)",
+        "canonical": "#132a4e",
+        "tonalRamp": ["#070f1c", "#0e1d35", "#132a4e", "#1a3a68", "#234d85", "#3c6aa6", "#7193c2", "#aec3e0"]
+      },
+      "milk": {
+        "role": "neutral-contrast",
+        "displayName": "Milk glaze",
+        "canonical": "#f7f5f0",
+        "tonalRamp": ["#36332c", "#5c584d", "#847f70", "#b3ae9f", "#d6d2c6", "#eae7df", "#f7f5f0", "#fdfcfa"]
+      },
+      "sand": {
+        "role": "neutral-secondary",
+        "displayName": "Sand (second firing of milk)",
+        "canonical": "#eeebe4",
+        "tonalRamp": ["#302d26", "#514d42", "#746f60", "#9e9888", "#c3beae", "#ddd9cf", "#eeebe4", "#f8f6f2"]
+      },
+      "iron": {
+        "role": "ink",
+        "displayName": "Iron",
+        "canonical": "#14181c",
+        "tonalRamp": ["#000000", "#0a0c0e", "#14181c", "#262c33", "#3d454f", "#5a6470", "#848e99", "#b9c0c8"]
+      },
+      "muted": {
+        "role": "text-secondary",
+        "displayName": "Muted",
+        "canonical": "#4a5260"
+      },
+      "signal": {
+        "role": "tertiary",
+        "displayName": "Signal red",
+        "canonical": "#b4291f",
+        "tonalRamp": ["#300b08", "#531310", "#7a1c17", "#9c2219", "#b4291f", "#c84d42", "#dd8078", "#eeb9b4"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, one per page." },
+      "headline": { "displayName": "Headline", "purpose": "Single recurring <h2> register used by every Section." },
+      "title": { "displayName": "Title", "purpose": "Card and component headings — product name, post title, step title." },
+      "body": { "displayName": "Body", "purpose": "Running copy via .prose-body." },
+      "label": { "displayName": "Label", "purpose": "Captions, kind labels, dates, timestamps." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "reveal-fade", "value": "opacity 700ms ease-out (motion-safe only)", "purpose": "One-time fade-in on first scroll into view; opacity only, never translate." },
+      { "name": "link-underline", "value": "transform: scaleX 200ms steps(4)", "purpose": "Underline sweep on hover/focus for inline text links." },
+      { "name": "recolor-transition", "value": "background-color/color 220ms ease-out", "purpose": "Hover recolor on .panel-lit and .card-interactive." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one live call-to-action per screen — e.g. 'Book a free demo'.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a free demo</a>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; border: 2px solid #14181c; padding: 12px 20px; font-size: 1rem; font-weight: 600; background-color: #b4291f; color: #f7f5f0; transition: background-color 220ms ease-out; } .ds-btn-primary:hover { background-color: #9c2219; } .ds-btn-primary:focus-visible { outline: 3px solid #b4291f; outline-offset: 2px; box-shadow: 0 0 0 6px #f7f5f0; border-radius: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A parallel, lower-priority action beside a primary button.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Call Cristi</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; border: 2px solid #14181c; padding: 12px 20px; font-size: 1rem; font-weight: 600; background-color: transparent; color: #14181c; transition: background-color 220ms ease-out, color 220ms ease-out; } .ds-btn-secondary:hover { background-color: #1b3a6b; color: #f7f5f0; }"
+    },
+    {
+      "name": "On-Enamel Button",
+      "kind": "button",
+      "refersTo": "button-on-enamel",
+      "description": "The inverted button used for any control sitting directly on a cobalt field.",
+      "html": "<a class=\"ds-btn-on-enamel\" href=\"#\">See plans</a>",
+      "css": ".ds-btn-on-enamel { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 4px; border: 2px solid #f7f5f0; padding: 12px 20px; font-size: 1rem; font-weight: 600; background-color: transparent; color: #f7f5f0; transition: background-color 220ms ease-out, color 220ms ease-out; } .ds-btn-on-enamel:hover { background-color: #f7f5f0; color: #1b3a6b; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A milk-glaze surface laid on an enamel field — earned by being a genuinely distinct surface, never a universal wrapper.",
+      "html": "<div class=\"ds-panel\">Panel content</div>",
+      "css": ".ds-panel { border-radius: 4px; border: 2px solid #14181c; background-color: #f7f5f0; padding: 20px; }"
+    },
+    {
+      "name": "Interactive Card",
+      "kind": "card",
+      "refersTo": "card-interactive",
+      "description": "Grid item (blog teaser, step card) that recolors to sand on hover — no lift, no shadow.",
+      "html": "<article class=\"ds-card-interactive\"><p class=\"ds-label\">Category</p><h3 class=\"ds-title\">Post title</h3><p class=\"ds-body\">Excerpt text.</p></article>",
+      "css": ".ds-card-interactive { border-radius: 4px; border: 2px solid #14181c; background-color: #f7f5f0; padding: 24px; transition: background-color 220ms ease-out; } .ds-card-interactive:hover { background-color: #eeebe4; } .ds-label { font-size: 0.875rem; color: #4a5260; margin: 0; } .ds-title { font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 1.125rem; margin: 8px 0 0; } .ds-body { font-size: 1rem; line-height: 1.625; color: #4a5260; margin: 8px 0 0; }"
+    },
+    {
+      "name": "Product Card — Lead",
+      "kind": "custom",
+      "refersTo": "card-interactive",
+      "description": "Drinking-water ionizer: large milk card, photograph, btn-secondary.",
+      "html": "<article class=\"ds-product-lead\"><div class=\"ds-product-photo\"></div><div class=\"ds-product-body\"><p class=\"ds-label\">Drinking-water ionizer</p><h3 class=\"ds-title\">Kangen K8</h3><p class=\"ds-body\">Tagline text.</p><a class=\"ds-btn-secondary\" href=\"#\">Learn more</a></div></article>",
+      "css": ".ds-product-lead { border-radius: 4px; border: 2px solid #14181c; background-color: #f7f5f0; overflow: hidden; display: flex; flex-direction: column; } .ds-product-photo { aspect-ratio: 4/3; background-color: #eeebe4; border-bottom: 2px solid #14181c; } .ds-product-body { padding: 24px; }"
+    },
+    {
+      "name": "Product Card — Aside",
+      "kind": "custom",
+      "refersTo": "card-aside",
+      "description": "Non-drinking-water product (Anespa, emGuarde): compact, full cobalt field, milk rim-glaze, no photograph.",
+      "html": "<article class=\"ds-product-aside\"><p class=\"ds-label-on-enamel\">Shower &amp; bath system</p><h3 class=\"ds-title-on-enamel\">Anespa DX</h3><p class=\"ds-body-on-enamel\">Tagline text.</p><a class=\"ds-btn-on-enamel\" href=\"#\">Learn more</a></article>",
+      "css": ".ds-product-aside { border-radius: 4px; border: 2px solid #f7f5f0; background-color: #1b3a6b; color: #f7f5f0; padding: 20px; display: flex; flex-direction: column; } .ds-label-on-enamel { font-size: 0.875rem; color: rgba(247,245,240,0.75); margin: 0; } .ds-title-on-enamel { font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; margin: 8px 0 0; } .ds-body-on-enamel { font-size: 0.875rem; line-height: 1.625; color: rgba(247,245,240,0.85); margin: 8px 0 0; flex: 1; }"
+    },
+    {
+      "name": "Empty Cell",
+      "kind": "custom",
+      "refersTo": "cell-empty",
+      "description": "A designed absence — unpublished price, no posts yet — drawn with the same rim and radius as a filled panel, sand instead of milk.",
+      "html": "<p class=\"ds-cell-empty\">No posts published yet.</p>",
+      "css": ".ds-cell-empty { border-radius: 4px; border: 2px solid #14181c; background-color: #eeebe4; padding: 20px; font-size: 0.875rem; color: #4a5260; }"
+    },
+    {
+      "name": "Logo Mark",
+      "kind": "custom",
+      "description": "Enamel plate with two stamped waves, drawn in stroke/currentColor so it inverts between grounds without a second asset.",
+      "html": "<svg viewBox=\"0 0 40 40\" fill=\"none\" class=\"ds-logo\"><rect x=\"4.2\" y=\"4.2\" width=\"31.6\" height=\"31.6\" rx=\"2.5\" stroke=\"currentColor\" stroke-width=\"2.4\"/><path d=\"M10.5 17.5q4.75-5 9.5 0t9.5 0\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M10.5 25.5q4.75-5 9.5 0\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
+      "css": ".ds-logo { width: 36px; height: 36px; color: #14181c; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Romanian Enamelware",
+    "overview": "The surface is the chipped white oală with the cobalt rim found in every kitchen on this coast: vitreous enamel fields, a milk-white glaze where you read, and one hard dark rim on every edge — the dark metal showing through at a chip. It is kitchenware, not a laboratory and not a spa, and it was chosen specifically to refuse both the category's soft-blue-gradient-and-droplet default and that default's polite opposite, the clinic-white wellness page. Cobalt is not decoration here — it is load-bearing. The hero, the monthly-payments band, the aside product cards, and the title band on every blog and legal route are full cobalt fields, not cobalt accents dropped onto a white page. Milk-glaze panels are laid on the enamel rather than being the page's own ground, and the single iron rim is drawn in whichever ink reads against its ground, because iron-on-cobalt is unreadable (measured 1.58:1) and milk-on-milk is invisible. Nothing in this world casts a shadow: glaze reflects light, it does not float above the steel it is fused to.",
+    "keyCharacteristics": [
+      "Cobalt carries whole regions — hero, a payments band, aside cards, legal/blog title bands — never only a button.",
+      "One 2px line ink, iron on milk, milk on cobalt. It inverts by ground; it never changes weight or disappears.",
+      "No shadows, anywhere. State changes recolor the glaze; nothing lifts or translates.",
+      "4px radius everywhere — pressed steel, not a rounded app affordance.",
+      "A panel is earned by being a genuinely distinct surface, not applied to every group by default."
+    ],
+    "rules": [
+      { "name": "The Field, Not Accent Rule", "body": "Cobalt must carry a whole region — a full section, a full card face — or it does not appear. A build where cobalt only ever shows up on a button has left this world.", "section": "colors" },
+      { "name": "The Inverting Rim Rule", "body": "Every panel edge carries a single 2px rim. On milk it is drawn in iron; on cobalt it is drawn in milk (rim-glaze). Iron on cobalt measures 1.58:1 and is functionally invisible, so the inversion is the only version anyone can actually see.", "section": "colors" },
+      { "name": "The No-Fifth-Color Rule", "body": "Deep and sand are never treated as new hues. Each is documented as a second firing of an existing named color, so the palette stays at four names no matter how many tonal steps ship.", "section": "colors" },
+      { "name": "The Glaze-Not-Lift Rule", "body": "A hover or reveal state changes background and text color only — never translate, never box-shadow. .panel-lit and .card-interactive recolor; nothing moves or casts a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do let cobalt carry a whole section or card face — never a button alone.",
+      "Do draw the rim in milk on an enamel ground and in iron on a milk ground.",
+      "Do keep every interactive and reveal state to a background/text recolor — no translate, no shadow.",
+      "Do use sand, not a dashed or lighter line, to mark a deliberately empty cell.",
+      "Do carry the product-kind label as a plain caption on every product card, in both ranks."
+    ],
+    "donts": [
+      "Don't add a third rank signal to the product-card system beyond panel size and field color.",
+      "Don't style any label as an uppercase tracked kicker or eyebrow.",
+      "Don't introduce a fifth named color.",
+      "Don't let a panel apply to every content group by default.",
+      "Don't add a box-shadow anywhere outside the flat focus-ring halo."
+    ]
+  }
+}
