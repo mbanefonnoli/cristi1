@@ -33,12 +33,24 @@ export async function LegalPage({
         items={[{ href: '/', label: t('common.home') }, { label: title }]}
       />
 
-      <article className="container-page max-w-3xl py-8 sm:py-12">
-        <h1 className="font-heading text-3xl sm:text-4xl">{title}</h1>
-        <p className="mt-2 text-sm text-muted">
-          {t('legal.lastUpdated', { date: formattedDate })}
-        </p>
+      {/*
+        A compact enamel band, title only. A finish review found that cobalt
+        stopped being a field the instant a visitor left the home page — on
+        the legal routes it did not appear at all. Dense legal text stays on
+        milk for readability; only the title carries the field, which is
+        enough to keep this route inside the world rather than reverting to
+        a plain document page with the brand colour nowhere in it.
+      */}
+      <section className="on-enamel bg-primary text-primary-contrast">
+        <div className="container-page max-w-3xl py-8 sm:py-10">
+          <h1 className="font-heading text-3xl sm:text-4xl">{title}</h1>
+          <p className="mt-2 text-sm text-primary-contrast/75">
+            {t('legal.lastUpdated', { date: formattedDate })}
+          </p>
+        </div>
+      </section>
 
+      <article className="container-page max-w-3xl py-8 sm:py-12">
         {doc.intro.map((paragraph) => (
           <p key={paragraph} className="prose-body mt-4">
             {paragraph}

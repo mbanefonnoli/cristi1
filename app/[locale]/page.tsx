@@ -94,7 +94,14 @@ export default async function HomePage({
         footer would contradict the sentence above it.
       */}
       <section className="on-enamel enamel-speckle text-primary-contrast">
-        <div className="container-page py-16 sm:py-24 lg:py-32">
+        {/*
+          Extra bottom clearance below `md`, where the fixed MobileActionBar
+          covers roughly the last 90px of the viewport. A finish review
+          caught it slicing through this hero's own action panel on first
+          paint — the panel is the one earned object in the hero, and it
+          was the one thing the sticky bar sat on top of.
+        */}
+        <div className="container-page pb-28 pt-16 sm:py-24 lg:py-32">
           <Reveal>
             <h1 className="max-w-[18ch] font-heading text-[clamp(2.25rem,7vw,5.25rem)] leading-[0.95]">
               {t('home.heroTitle')}

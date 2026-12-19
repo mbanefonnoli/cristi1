@@ -22,8 +22,15 @@ const KIND_LABEL: Record<ProductKind, 'kindIonizer' | 'kindBathing' | 'kindAir'>
  *
  * The rank is therefore not a marketing judgement about which product matters
  * more. It is the product-kind distinction from PRODUCT.md, drawn in the only
- * two variables this world ranks with — which is why the kind label sits on
- * the card and not in a footnote.
+ * two variables this world ranks with.
+ *
+ * `kindLabel` carries that same distinction in words, because PRODUCT.md
+ * requires it to be visible on every card regardless of rank, not just
+ * implied by colour. It is set as a plain caption line, not an uppercase
+ * tracked kicker — the craft floor refuses eyebrows, and a finish review
+ * caught this one doing double duty as an uninvited third rank signal. Its
+ * ink inverts with the ground exactly like every rim on the page; nothing
+ * else about it differs between ranks.
  */
 export function ProductCard({
   product,
@@ -39,10 +46,8 @@ export function ProductCard({
 
   if (rank === 'aside') {
     return (
-      <article className="on-enamel flex h-full flex-col rounded-card bg-primary p-5 text-primary-contrast">
-        <p className="text-xs uppercase tracking-[0.14em] text-primary-contrast/75">
-          {kindLabel}
-        </p>
+      <article className="on-enamel rim-glaze flex h-full flex-col rounded-card bg-primary p-5 text-primary-contrast">
+        <p className="text-sm text-primary-contrast/75">{kindLabel}</p>
         <h3 className="mt-2 font-heading text-xl">{product.name}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-primary-contrast/85">
           {product.tagline[locale]}
@@ -78,9 +83,7 @@ export function ProductCard({
         />
       )}
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs uppercase tracking-[0.14em] text-muted">
-          {kindLabel}
-        </p>
+        <p className="text-sm text-muted">{kindLabel}</p>
         <h3 className="mt-2 font-heading text-2xl text-ink">{product.name}</h3>
         <p className="prose-body mt-2 flex-1 text-base">
           {product.tagline[locale]}

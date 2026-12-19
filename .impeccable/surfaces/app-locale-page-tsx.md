@@ -59,7 +59,7 @@ first viewport — the enamel field is the image.
 
 **FORM.** Grounded candidate 1 of 7, Romanian enamelware, chosen by the user
 over the assigned candidate 3 (Constanța port signage) and over the glazier
-challenger. seed: f835fd949ac139265884e44b02576fa0
+challenger. seed: seed:f68bfd541b8d5260
 
 Raised by the three challengers it beat:
 - *One rank system only* (from rw-manual-acetate-tab-board): rank is panel

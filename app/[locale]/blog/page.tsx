@@ -72,15 +72,27 @@ export default async function BlogIndexPage({
   ];
 
   return (
-    <div className="container-page py-10 sm:py-14">
-      <h1 className="font-heading text-3xl sm:text-4xl">{t('title')}</h1>
-      <p className="prose-body mt-4 max-w-2xl text-lg">{t('intro')}</p>
+    <>
+      {/*
+        A compact enamel band. Without it the only cobalt on this route was
+        a filter pill — a finish review's point that the field colour was
+        working as an accent here, which rule 1 refuses.
+      */}
+      <section className="on-enamel bg-primary text-primary-contrast">
+        <div className="container-page py-10 sm:py-14">
+          <h1 className="font-heading text-3xl sm:text-4xl">{t('title')}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-primary-contrast/85">
+            {t('intro')}
+          </p>
+        </div>
+      </section>
 
+      <div className="container-page py-10 sm:py-14">
       {/*
         Category filter as real links, so it works without JavaScript and
         each filtered view is shareable.
       */}
-      <nav aria-label={t('filterLabel')} className="mt-8">
+      <nav aria-label={t('filterLabel')}>
         <ul className="flex flex-wrap gap-2">
           {filters.map((filter) => (
             <li key={filter.href}>
@@ -125,6 +137,7 @@ export default async function BlogIndexPage({
           ))}
         </ul>
       )}
-    </div>
+      </div>
+    </>
   );
 }

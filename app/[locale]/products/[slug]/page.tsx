@@ -119,18 +119,15 @@ export default async function ProductPage({
           */}
           {product.price === null ? (
             <div className="cell-empty mt-8">
-              <h2 className="font-heading text-xs uppercase tracking-[0.14em]">
-                {t('product.priceTitle')}
-              </h2>
+              {/* Plain caption, not a kicker — see ProductCard for why. */}
+              <h2 className="text-sm text-muted">{t('product.priceTitle')}</h2>
               <p className="mt-2 font-heading text-xl text-ink">
                 {t('common.askForPrice')}
               </p>
             </div>
           ) : (
             <div className="panel mt-8 bg-sand p-5">
-              <h2 className="font-heading text-xs uppercase tracking-[0.14em] text-muted">
-                {t('product.priceTitle')}
-              </h2>
+              <h2 className="text-sm text-muted">{t('product.priceTitle')}</h2>
               <p className="mt-2 font-heading text-2xl text-ink">
                 {formatPrice(product.price, product.currency, locale)}
               </p>

@@ -20,9 +20,27 @@
  *
  * Radius is 4px. Enamelware is pressed steel: edges are hard, not pillowy.
  *
+ * The named vocabulary is four colours, not more: cobalt, milk, iron, signal.
+ * Two more exist and are credited here rather than left as uncredited
+ * creep, each a second firing of a named colour rather than a fifth hue:
+ *   --color-deep  is a second, darker firing of cobalt, for a second field
+ *                 that needs to read as cobalt's own without being the hero.
+ *   --color-sand  is a second, warmer, less-lustrous firing of milk — the
+ *                 ground beneath a panel, or a panel's own fill when it is
+ *                 deliberately the quieter of two (a secondary price box,
+ *                 a lit card on hover). The rim and the radius stay
+ *                 identical either way; only the glaze's warmth changes.
+ *
  * Every pairing below was measured before it was committed:
  *   milk on cobalt 10.34:1 · iron on milk 16.37:1 · muted on milk 7.23:1
- *   white on signal 6.41:1 · signal on milk 5.88:1 · milk rim on cobalt 10.34:1
+ *   signal on milk 5.88:1 · milk on signal 5.88:1 · cobalt on milk 10.34:1
+ *   milk/85 on cobalt 7.61:1 · milk on deep 13.12:1 · milk/75 on deep 8.30:1
+ *   muted on sand 6.61:1
+ *
+ * And the two that fail, which is why the rules above are rules and not
+ * preferences:
+ *   iron on cobalt 1.58:1 — hence the inverting rim
+ *   signal on cobalt 1.76:1 — hence the inverting focus ring
  * ---------------------------------------------------------------------------
  */
 @theme {
@@ -92,8 +110,21 @@
     border-radius: 2px;
   }
 
+  /*
+   * On an enamel field the ring itself has to invert, not just its halo.
+   * Signal red on cobalt measures 1.76:1 — a red ring there is the F2
+   * defect of the predecessor design wearing a new palette. Milk on cobalt
+   * is 10.34:1, and the iron halo separates the ring from a milk-coloured
+   * control sitting underneath it.
+   */
+  /*
+   * The halo carries no contrast requirement of its own — it is a gap, not
+   * an indicator — so it is free to stay signal red as a bright inner band
+   * between the milk ring and whatever control sits under it.
+   */
   .on-enamel :focus-visible {
-    box-shadow: 0 0 0 6px var(--color-primary);
+    outline-color: var(--color-primary-contrast);
+    box-shadow: 0 0 0 6px var(--color-signal);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -147,7 +178,9 @@
   @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control border-2 px-5 py-3 text-base font-semibold transition-colors;
   background-color: var(--color-signal);
   border-color: var(--color-ink);
-  color: #ffffff;
+  /* Milk, not pure white — this world's white is the glaze, measured at
+     5.88:1 on signal, not an unnamed fifth colour. */
+  color: var(--color-primary-contrast);
 }
 
 @utility btn-secondary {
@@ -183,15 +216,20 @@
  * as designed rather than broken. This is the discipline donated by the
  * seven-segment challenger, whose unlit segments are drawn with the same
  * care as the lit ones.
+ *
+ * A finish review caught the first version of this rule breaking its own
+ * promise: a dashed line at 35% ink next to a filled panel's solid 2px rim
+ * reads as "less finished," not "deliberately empty" — presence and absence
+ * were not drawn with the same care after all. The rim is now identical to
+ * `panel`'s; sand instead of milk is the only thing that tells the two
+ * apart, which is a material difference, not a weaker line.
  */
 @utility cell-empty {
-  @apply rounded-card border-2 border-dashed bg-sand p-5 text-sm text-muted;
-  border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
+  @apply rounded-card border-2 border-line bg-sand p-5 text-sm text-muted;
 }
 
 @utility photo-placeholder {
-  @apply flex items-center justify-center rounded-card border-2 border-dashed bg-sand p-6 text-center text-sm text-muted;
-  border-color: color-mix(in oklab, var(--color-ink) 35%, transparent);
+  @apply flex items-center justify-center rounded-card border-2 border-line bg-sand p-6 text-center text-sm text-muted;
 }
 
 @media (prefers-reduced-motion: no-preference) {
